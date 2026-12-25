@@ -228,6 +228,64 @@ const NAME_TEMPLATES = [
   "⋆꙳•❅‧*₊⋆ {name} ⋆₊*‧❅•꙳⋆"
 ];
 
+// Aesthetic alphabet: fancy letter styles, full sets and single letters.
+const ALPHABET_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const ALPHABET_LOWER = "abcdefghijklmnopqrstuvwxyz";
+const ALPHABET_DIGITS = "0123456789";
+const alphabetFromRange = (base, alphabet, exceptions = {}) =>
+  [...alphabet].map((ch, i) => exceptions[ch] || String.fromCodePoint(base + i));
+const LETTER_STYLES = [
+  { name: "Bold Serif", upper: alphabetFromRange(0x1d400, ALPHABET_UPPER), lower: alphabetFromRange(0x1d41a, ALPHABET_LOWER), digits: alphabetFromRange(0x1d7ce, ALPHABET_DIGITS) },
+  { name: "Italic Serif", upper: alphabetFromRange(0x1d434, ALPHABET_UPPER), lower: alphabetFromRange(0x1d44e, ALPHABET_LOWER, { h: "ℎ" }) },
+  { name: "Bold Italic", upper: alphabetFromRange(0x1d468, ALPHABET_UPPER), lower: alphabetFromRange(0x1d482, ALPHABET_LOWER) },
+  {
+    name: "Script Cursive",
+    upper: alphabetFromRange(0x1d49c, ALPHABET_UPPER, { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" }),
+    lower: alphabetFromRange(0x1d4b6, ALPHABET_LOWER, { e: "ℯ", g: "ℊ", o: "ℴ" })
+  },
+  { name: "Bold Script", upper: alphabetFromRange(0x1d4d0, ALPHABET_UPPER), lower: alphabetFromRange(0x1d4ea, ALPHABET_LOWER) },
+  {
+    name: "Fraktur Gothic",
+    upper: alphabetFromRange(0x1d504, ALPHABET_UPPER, { C: "ℭ", H: "ℌ", I: "ℑ", R: "ℜ", Z: "ℨ" }),
+    lower: alphabetFromRange(0x1d51e, ALPHABET_LOWER)
+  },
+  { name: "Bold Fraktur", upper: alphabetFromRange(0x1d56c, ALPHABET_UPPER), lower: alphabetFromRange(0x1d586, ALPHABET_LOWER) },
+  {
+    name: "Double Struck Outline",
+    upper: alphabetFromRange(0x1d538, ALPHABET_UPPER, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" }),
+    lower: alphabetFromRange(0x1d552, ALPHABET_LOWER),
+    digits: alphabetFromRange(0x1d7d8, ALPHABET_DIGITS)
+  },
+  { name: "Sans Serif", upper: alphabetFromRange(0x1d5a0, ALPHABET_UPPER), lower: alphabetFromRange(0x1d5ba, ALPHABET_LOWER), digits: alphabetFromRange(0x1d7e2, ALPHABET_DIGITS) },
+  { name: "Sans Bold", upper: alphabetFromRange(0x1d5d4, ALPHABET_UPPER), lower: alphabetFromRange(0x1d5ee, ALPHABET_LOWER), digits: alphabetFromRange(0x1d7ec, ALPHABET_DIGITS) },
+  { name: "Sans Italic", upper: alphabetFromRange(0x1d608, ALPHABET_UPPER), lower: alphabetFromRange(0x1d622, ALPHABET_LOWER) },
+  { name: "Sans Bold Italic", upper: alphabetFromRange(0x1d63c, ALPHABET_UPPER), lower: alphabetFromRange(0x1d656, ALPHABET_LOWER) },
+  { name: "Monospace Typewriter", upper: alphabetFromRange(0x1d670, ALPHABET_UPPER), lower: alphabetFromRange(0x1d68a, ALPHABET_LOWER), digits: alphabetFromRange(0x1d7f6, ALPHABET_DIGITS) },
+  {
+    name: "Circled Bubble",
+    upper: alphabetFromRange(0x24b6, ALPHABET_UPPER),
+    lower: alphabetFromRange(0x24d0, ALPHABET_LOWER),
+    digits: ["⓪", ...alphabetFromRange(0x2460, "123456789")]
+  },
+  { name: "Fullwidth Wide", upper: alphabetFromRange(0xff21, ALPHABET_UPPER), lower: alphabetFromRange(0xff41, ALPHABET_LOWER), digits: alphabetFromRange(0xff10, ALPHABET_DIGITS) },
+  { name: "Squared", upper: alphabetFromRange(0x1f130, ALPHABET_UPPER) },
+  { name: "Negative Squared", upper: alphabetFromRange(0x1f170, ALPHABET_UPPER) },
+  { name: "Regional Indicator Flag", upper: alphabetFromRange(0x1f1e6, ALPHABET_UPPER) },
+  { name: "Parenthesized", lower: alphabetFromRange(0x249c, ALPHABET_LOWER), digits: alphabetFromRange(0x2474, "123456789") },
+  { name: "Small Caps", lower: [..."ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ"] },
+  {
+    name: "Superscript Tiny",
+    upper: [...ALPHABET_UPPER].map((ch) => ({ A: "ᴬ", B: "ᴮ", D: "ᴰ", E: "ᴱ", G: "ᴳ", H: "ᴴ", I: "ᴵ", J: "ᴶ", K: "ᴷ", L: "ᴸ", M: "ᴹ", N: "ᴺ", O: "ᴼ", P: "ᴾ", R: "ᴿ", T: "ᵀ", U: "ᵁ", V: "ⱽ", W: "ᵂ" }[ch] || ch)),
+    lower: [..."ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ"],
+    digits: [..."⁰¹²³⁴⁵⁶⁷⁸⁹"]
+  },
+  {
+    name: "Subscript Tiny",
+    lower: [...ALPHABET_LOWER].map((ch) => ({ a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" }[ch] || ch)),
+    digits: [..."₀₁₂₃₄₅₆₇₈₉"]
+  }
+];
+
 function buildGeneratedItems() {
   const generated = { kaomoji: [], hearts: [], dividers: [], combos: [], letters: [], symbols: [] };
 
@@ -284,64 +342,10 @@ function buildGeneratedItems() {
     });
   });
 
-  // Aesthetic alphabet: fancy letter styles, full sets and single letters.
-  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const lower = "abcdefghijklmnopqrstuvwxyz";
-  const digits = "0123456789";
-  const fromRange = (base, alphabet, exceptions = {}) =>
-    [...alphabet].map((ch, i) => exceptions[ch] || String.fromCodePoint(base + i));
-  const letterStyles = [
-    { name: "Bold Serif", upper: fromRange(0x1d400, upper), lower: fromRange(0x1d41a, lower), digits: fromRange(0x1d7ce, digits) },
-    { name: "Italic Serif", upper: fromRange(0x1d434, upper), lower: fromRange(0x1d44e, lower, { h: "ℎ" }) },
-    { name: "Bold Italic", upper: fromRange(0x1d468, upper), lower: fromRange(0x1d482, lower) },
-    {
-      name: "Script Cursive",
-      upper: fromRange(0x1d49c, upper, { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" }),
-      lower: fromRange(0x1d4b6, lower, { e: "ℯ", g: "ℊ", o: "ℴ" })
-    },
-    { name: "Bold Script", upper: fromRange(0x1d4d0, upper), lower: fromRange(0x1d4ea, lower) },
-    {
-      name: "Fraktur Gothic",
-      upper: fromRange(0x1d504, upper, { C: "ℭ", H: "ℌ", I: "ℑ", R: "ℜ", Z: "ℨ" }),
-      lower: fromRange(0x1d51e, lower)
-    },
-    { name: "Bold Fraktur", upper: fromRange(0x1d56c, upper), lower: fromRange(0x1d586, lower) },
-    {
-      name: "Double Struck Outline",
-      upper: fromRange(0x1d538, upper, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" }),
-      lower: fromRange(0x1d552, lower),
-      digits: fromRange(0x1d7d8, digits)
-    },
-    { name: "Sans Serif", upper: fromRange(0x1d5a0, upper), lower: fromRange(0x1d5ba, lower), digits: fromRange(0x1d7e2, digits) },
-    { name: "Sans Bold", upper: fromRange(0x1d5d4, upper), lower: fromRange(0x1d5ee, lower), digits: fromRange(0x1d7ec, digits) },
-    { name: "Sans Italic", upper: fromRange(0x1d608, upper), lower: fromRange(0x1d622, lower) },
-    { name: "Sans Bold Italic", upper: fromRange(0x1d63c, upper), lower: fromRange(0x1d656, lower) },
-    { name: "Monospace Typewriter", upper: fromRange(0x1d670, upper), lower: fromRange(0x1d68a, lower), digits: fromRange(0x1d7f6, digits) },
-    {
-      name: "Circled Bubble",
-      upper: fromRange(0x24b6, upper),
-      lower: fromRange(0x24d0, lower),
-      digits: ["⓪", ...fromRange(0x2460, "123456789")]
-    },
-    { name: "Fullwidth Wide", upper: fromRange(0xff21, upper), lower: fromRange(0xff41, lower), digits: fromRange(0xff10, digits) },
-    { name: "Squared", upper: fromRange(0x1f130, upper) },
-    { name: "Negative Squared", upper: fromRange(0x1f170, upper) },
-    { name: "Regional Indicator Flag", upper: fromRange(0x1f1e6, upper) },
-    { name: "Parenthesized", lower: fromRange(0x249c, lower), digits: fromRange(0x2474, "123456789") },
-    { name: "Small Caps", lower: [..."ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ"] },
-    {
-      name: "Superscript Tiny",
-      upper: [...upper].map((ch) => ({ A: "ᴬ", B: "ᴮ", D: "ᴰ", E: "ᴱ", G: "ᴳ", H: "ᴴ", I: "ᴵ", J: "ᴶ", K: "ᴷ", L: "ᴸ", M: "ᴹ", N: "ᴺ", O: "ᴼ", P: "ᴾ", R: "ᴿ", T: "ᵀ", U: "ᵁ", V: "ⱽ", W: "ᵂ" }[ch] || ch)),
-      lower: [..."ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ"],
-      digits: [..."⁰¹²³⁴⁵⁶⁷⁸⁹"]
-    },
-    {
-      name: "Subscript Tiny",
-      lower: [...lower].map((ch) => ({ a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" }[ch] || ch)),
-      digits: [..."₀₁₂₃₄₅₆₇₈₉"]
-    }
-  ];
-  letterStyles.forEach((style) => {
+  const upper = ALPHABET_UPPER;
+  const lower = ALPHABET_LOWER;
+  const digits = ALPHABET_DIGITS;
+  LETTER_STYLES.forEach((style) => {
     const keyword = `aesthetic letters alphabet font ${style.name.toLowerCase()}`;
     if (style.upper) generated.letters.push([style.upper.join(""), `${style.name} alphabet A-Z`, `${keyword} uppercase set`]);
     if (style.lower) generated.letters.push([style.lower.join(""), `${style.name} alphabet a-z`, `${keyword} lowercase set`]);
@@ -591,10 +595,77 @@ function renderNameStyles() {
   });
 }
 
+
+const alphabetStylesEl = document.querySelector("#alphabetStyles");
+const alphabetInput = document.querySelector("#alphabetInput");
+const alphabetPreview = document.querySelector("#alphabetPreview");
+let alphabetStyleIndex = LETTER_STYLES.findIndex((style) => style.name === "Script Cursive");
+
+function convertAlphabetText(text, style) {
+  return [...text].map((ch) => {
+    if (ch >= "A" && ch <= "Z" && style.upper) return style.upper[ch.charCodeAt(0) - 65];
+    if (ch >= "a" && ch <= "z" && style.lower) return style.lower[ch.charCodeAt(0) - 97];
+    if (ch >= "0" && ch <= "9" && style.digits) {
+      return style.digits.length === 9 ? (ch === "0" ? ch : style.digits[Number(ch) - 1]) : style.digits[Number(ch)];
+    }
+    return ch;
+  }).join("");
+}
+
+function renderAlphabetGroup(elementId, values, label) {
+  const el = document.querySelector(elementId);
+  el.innerHTML = "";
+  (values || []).forEach((value) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "alphabet-letter";
+    button.textContent = value;
+    button.setAttribute("aria-label", `Copy ${label} ${value}`);
+    button.addEventListener("click", () => copyText(value));
+    el.append(button);
+  });
+  el.closest(".alphabet-group").hidden = !values || values.length === 0;
+}
+
+function renderAlphabet() {
+  const style = LETTER_STYLES[alphabetStyleIndex];
+  alphabetStylesEl.innerHTML = "";
+  LETTER_STYLES.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `category-pill${index === alphabetStyleIndex ? " active" : ""}`;
+    const sample = item.upper ? item.upper[0] : item.lower[0];
+    button.textContent = `${sample} ${item.name}`;
+    button.addEventListener("click", () => {
+      alphabetStyleIndex = index;
+      renderAlphabet();
+    });
+    alphabetStylesEl.append(button);
+  });
+  alphabetPreview.textContent = convertAlphabetText(alphabetInput.value || "Mewmoji", style);
+  renderAlphabetGroup("#alphabetUpper", style.upper, "uppercase letter");
+  renderAlphabetGroup("#alphabetLower", style.lower, "lowercase letter");
+  renderAlphabetGroup("#alphabetDigits", style.digits, "number");
+}
+
+alphabetInput.addEventListener("input", renderAlphabet);
+document.querySelector("#copyAlphabetPreview").addEventListener("click", () => {
+  copyText(alphabetPreview.textContent);
+});
+document.querySelector("#copyAlphabetSet").addEventListener("click", () => {
+  const style = LETTER_STYLES[alphabetStyleIndex];
+  const set = [style.upper, style.lower, style.digits]
+    .filter(Boolean)
+    .map((values) => values.join(""))
+    .join(" ");
+  copyText(set);
+});
+
 function render() {
   renderCategories();
   renderGrid();
   renderNameStyles();
+  renderAlphabet();
 }
 
 async function copyText(text) {
@@ -649,7 +720,7 @@ document.querySelector("#clearSearch").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && document.activeElement !== searchInput && document.activeElement !== nameInput) {
+  if (event.key === "/" && document.activeElement !== searchInput && document.activeElement !== nameInput && document.activeElement !== alphabetInput) {
     event.preventDefault();
     searchInput.focus();
   }

@@ -26,6 +26,7 @@
       <span>Mewmoji</span>
     </a>
     <nav class="header-actions" aria-label="Page actions">
+      <a href="#alphabet">Alphabet</a>
       <a href="#library">Library</a>
       <a href="#name-decorator">Name Decorator</a>
       <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to dark theme">☾</button>
@@ -46,6 +47,7 @@
 
       <div class="hero-actions">
         <button id="surpriseButton" class="primary-button" type="button">✦ Surprise me</button>
+        <a class="secondary-button" href="#alphabet">🔤 Aesthetic Alphabet</a>
         <a class="secondary-button" href="#name-decorator">Decorate my name</a>
       </div>
 
@@ -62,6 +64,42 @@
         <div><dt id="categoryCount">0</dt><dd>categories</dd></div>
         <div><dt>1 tap</dt><dd>to copy</dd></div>
       </dl>
+    </section>
+
+
+    <section id="alphabet" class="alphabet" aria-labelledby="alphabetTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">🔤 Aesthetic alphabet</p>
+          <h2 id="alphabetTitle">Letters in every mood</h2>
+        </div>
+        <p class="result-count">22 styles · tap to copy</p>
+      </div>
+      <p class="alphabet-copy">Pick a letter style, type your name to convert it, or tap any letter to copy it.</p>
+      <div id="alphabetStyles" class="category-bar" aria-label="Alphabet styles"></div>
+      <div class="alphabet-converter">
+        <label for="alphabetInput">Type your name or word</label>
+        <input id="alphabetInput" type="text" maxlength="48" value="Mewmoji" autocomplete="off" placeholder="Type your name">
+        <div class="alphabet-preview-row">
+          <strong id="alphabetPreview"></strong>
+          <button id="copyAlphabetPreview" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="alphabet-group">
+        <h3>Uppercase A–Z</h3>
+        <div id="alphabetUpper" class="alphabet-grid"></div>
+      </div>
+      <div class="alphabet-group">
+        <h3>Lowercase a–z</h3>
+        <div id="alphabetLower" class="alphabet-grid"></div>
+      </div>
+      <div class="alphabet-group">
+        <h3>Numbers 0–9</h3>
+        <div id="alphabetDigits" class="alphabet-grid"></div>
+      </div>
+      <div class="show-more-wrap">
+        <button id="copyAlphabetSet" class="secondary-button" type="button">Copy full alphabet set</button>
+      </div>
     </section>
 
     <section id="library" class="library" aria-labelledby="libraryTitle">
