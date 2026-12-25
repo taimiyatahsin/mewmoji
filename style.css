@@ -149,7 +149,8 @@ kbd { padding: 0.28rem 0.55rem; border: 1px solid var(--line); border-bottom-wid
 .emoji-card:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--pink-strong) 55%, transparent); outline-offset: 3px; }
 .emoji-value { display: grid; place-items: center; min-height: 58px; font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.25; overflow-wrap: anywhere; }
 .emoji-card.long .emoji-value { font-size: 1.08rem; font-weight: 750; }
-.emoji-name { display: block; margin-top: 0.55rem; color: var(--muted); font-size: 0.78rem; font-weight: 750; }
+.emoji-name { display: block; margin-top: 0.55rem; color: var(--muted); font-size: 0.78rem; font-weight: 750; text-transform: capitalize; }
+.show-more-wrap { display: flex; justify-content: center; margin-top: 1.4rem; }
 .copy-hint { display: block; margin-top: 0.2rem; color: var(--pink-strong); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity 0.2s ease; }
 .emoji-card:hover .copy-hint, .emoji-card:focus-visible .copy-hint { opacity: 1; }
 .favorite-button {
