@@ -311,6 +311,25 @@ const JAPANESE_KANJI = [
 ];
 const JAPANESE_SYMBOLS = [..."〒〓〄々〆〇〰〽〻〼〾〿ゝゞヽヾ゛゜"];
 
+
+const KOREAN_JAMO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅢㅣ"];
+const KOREAN_SYLLABLES = [..."가나다라마바사아자차카타파하갸냐댜랴먀뱌샤야쟈챠캬탸퍄햐거너더러머버서어저처커터퍼허겨녀뎌려며벼셔여져쳐켜텨펴혀고노도로모보소오조초코토포호교뇨됴료묘뵤쇼요죠쵸쿄툐표효구누두루무부수우주추쿠투푸후규뉴듀류뮤뷰슈유쥬츄큐튜퓨휴그느드르므브스으즈츠크트프흐기니디리미비시이지치키티피히"];
+const KOREAN_CIRCLED = [..."㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻"];
+const CHINESE_HANZI = [
+  ["爱","love"],["梦","dream"],["星","star"],["月","moon"],["花","flower"],["雪","snow"],
+  ["心","heart"],["空","sky"],["海","sea"],["森","forest"],["光","light"],["风","wind"],
+  ["雨","rain"],["虹","rainbow"],["蝶","butterfly"],["猫","cat"],["兔","rabbit"],["鸟","bird"],
+  ["云","cloud"],["山","mountain"],["川","river"],["春","spring"],["夏","summer"],["秋","autumn"],
+  ["冬","winter"],["夜","night"],["晨","morning"],["夕","evening"],["公主","princess"],["王子","prince"],
+  ["魔法","magic"],["天使","angel"],["精灵","fairy"],["宝石","jewel"],["樱","sakura"],["桃","peach"],
+  ["莲","lotus"],["兰","orchid"],["梅","plum"],["竹","bamboo"],["茶","tea"],["诗","poem"],
+  ["歌","song"],["舞","dance"],["笑","smile"],["甜","sweet"],["可爱","cute"],["美丽","beautiful"],
+  ["幸福","happiness"],["幸运","lucky"],["永恒","eternity"],["自由","freedom"],["勇气","courage"],["希望","hope"]
+];
+const MATH_SYMBOLS = [..."∑∏∫∬∭∮∯∰∂∇∆∞√∛∜∝∅∈∉∋∌⊂⊃⊆⊇⊄⊅∪∩∧∨¬⇒⇔→←↔↦∀∃∄∴∵∶∷∼∽≃≅≈≉≠≡≢≤≥≦≧≪≫⊕⊗⊖⊘⊙⊚⊛⊜⊝⊥∥∦∠∡∢⊿πθλφψΩαβγδεζηικμνξρστυχω±×÷·•∘°′″‴∕∖∣∤∔∸∹∺∻≀≁≂≄≅≆≇≊≋≌≍≎≏≐≑≒≓≔≕≖≗≘≙≚≛≜≝≞≟≠≤≥≦≧≨≩≪≫≬≭≮≯≰≱≲≳≴≵≶≷≸≹≺≻≼≽≾≿⊀⊁⊂⊃⊄⊅⊆⊇⊈⊉⊊⊋⊌⊍⊎⊏⊐⊑⊒⊓⊔⊕⊖⊗⊘⊙⊚⊛⊜⊝⊞⊟⊠⊡⊢⊣⊤⊥⊦⊧⊨⊩⊪⊫⊬⊭⊮⊯⊰⊱⊲⊳⊴⊵⊶⊷⊸⊹⊺⊻⊼⊽⊾⊿⋀⋁⋂⋃⋄⋅⋆⋇⋈⋉⋊⋋⋌⋍⋎⋏⋐⋑⋒⋓⋔⋕⋖⋗⋘⋙⋚⋛⋜⋝⋞⋟⋠⋡⋢⋣⋤⋥⋦⋧⋨⋩⋪⋫⋬⋭⋮⋯⋰⋱⋲⋳⋴⋵⋶⋷⋸⋹⋺⋻⋼⋽⋾⋿"];
+const MATH_FRACTIONS = [..."½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅐⅑⅒↉"];
+const MATH_SIGNS = ["＋","－","×","÷","＝","≠","≈","≤","≥","∞","√","π","∑","∫","∂","∇","∆","∈","∉","⊂","∪","∩","∀","∃","⇒","⇔","∴","∵","∝","∠","⊥","∥","⊕","⊗","°","%","‰","∅","⊆","⊇"];
+
 function buildGeneratedItems() {
   const generated = { kaomoji: [], hearts: [], dividers: [], combos: [], letters: [], symbols: [] };
 
@@ -467,6 +486,45 @@ function buildGeneratedItems() {
   });
   JAPANESE_SYMBOLS.forEach((value) => {
     generated.letters.push([value, `Japanese symbol ${value}`, "aesthetic letters japanese symbol mark"]);
+  });
+
+
+  // Cute Korean hangul, Chinese hanzi and attractive mathematics signs.
+  generated.letters.push([KOREAN_JAMO.join(""), "Korean hangul jamo alphabet", "aesthetic letters korean hangul jamo cute set"]);
+  KOREAN_JAMO.forEach((value) => {
+    generated.letters.push([value, `Korean jamo ${value}`, "aesthetic letters korean hangul jamo cute"]);
+    decorFrames.slice(0, 3).forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated Korean ${value}`, "aesthetic letters korean hangul decorated cute combo"]);
+    });
+  });
+  generated.letters.push([KOREAN_SYLLABLES.join(""), "Korean hangul syllables", "aesthetic letters korean hangul syllables cute set"]);
+  KOREAN_SYLLABLES.forEach((value) => {
+    generated.letters.push([value, `Korean syllable ${value}`, "aesthetic letters korean hangul syllable cute"]);
+  });
+  KOREAN_CIRCLED.forEach((value) => {
+    generated.letters.push([value, `Circled Korean ${value}`, "aesthetic letters korean hangul circled cute"]);
+  });
+
+  generated.letters.push([CHINESE_HANZI.map(([value]) => value).join(""), "Aesthetic Chinese hanzi set", "aesthetic letters chinese hanzi beautiful set"]);
+  CHINESE_HANZI.forEach(([value, meaning]) => {
+    generated.letters.push([value, `Chinese ${meaning}`, `aesthetic letters chinese hanzi ${meaning} cute`]);
+    decorFrames.slice(0, 3).forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated Chinese ${meaning}`, `aesthetic letters chinese hanzi decorated ${meaning} combo`]);
+    });
+  });
+
+  const mathUnique = [...new Set(MATH_SYMBOLS)];
+  generated.symbols.push([mathUnique.join(" "), "Mathematics symbols set", "math mathematics symbols signs attractive set"]);
+  mathUnique.forEach((value) => {
+    generated.symbols.push([value, `Math sign ${value}`, "math mathematics symbol sign attractive icon"]);
+  });
+  MATH_SIGNS.forEach((value) => {
+    decorFrames.slice(0, 4).forEach(([left, right]) => {
+      generated.symbols.push([`${left}${value}${right}`, `Decorated math sign ${value}`, "math mathematics symbol sign decorated attractive combo"]);
+    });
+  });
+  MATH_FRACTIONS.forEach((value) => {
+    generated.symbols.push([value, `Math fraction ${value}`, "math mathematics fraction sign"]);
   });
 
   // Thousands more Unicode symbols: arrows, shapes, math, cards, runes and more.
@@ -781,6 +839,9 @@ function renderWorldAlphabets() {
   });
   renderLetterButtons("#japaneseGrid", [...JAPANESE_HIRAGANA, ...JAPANESE_KATAKANA, ...JAPANESE_HALFWIDTH], "Japanese kana");
   renderLetterButtons("#kanjiGrid", JAPANESE_KANJI.map(([value]) => value), "kanji");
+  renderLetterButtons("#koreanGrid", [...KOREAN_JAMO, ...KOREAN_SYLLABLES.slice(0, 56), ...KOREAN_CIRCLED], "Korean hangul");
+  renderLetterButtons("#chineseGrid", CHINESE_HANZI.map(([value]) => value), "Chinese hanzi");
+  renderLetterButtons("#mathGrid", [...new Set([...MATH_SIGNS, ...MATH_FRACTIONS])], "math sign");
 }
 
 function render() {
