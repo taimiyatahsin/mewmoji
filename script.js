@@ -283,7 +283,27 @@ const LETTER_STYLES = [
     name: "Subscript Tiny",
     lower: [...ALPHABET_LOWER].map((ch) => ({ a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" }[ch] || ch)),
     digits: [..."₀₁₂₃₄₅₆₇₈₉"]
-  }
+  },
+  {
+    name: "Upside Down",
+    upper: [..."∀ᙠƆᗡƎℲ⅁HIſʞ⅃WNOԀΌᴚS⊥∩ΛMX⅄Z"],
+    lower: [..."ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz"],
+    digits: [..."0ƖᄅƐㄣϛ9ㄥ86"]
+  },
+  { name: "Love Heart", upper: [...ALPHABET_UPPER].map((ch) => `${ch}♡`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}♡`), digits: [...ALPHABET_DIGITS].map((ch) => `${ch}♡`) },
+  { name: "Script Love", upper: alphabetFromRange(0x1d4d0, ALPHABET_UPPER).map((ch) => `${ch}♡`), lower: alphabetFromRange(0x1d4ea, ALPHABET_LOWER).map((ch) => `${ch}♡`) },
+  { name: "Pink Love", upper: [...ALPHABET_UPPER].map((ch) => `${ch}🩷`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}🩷`) },
+  { name: "Sparkle Star", upper: [...ALPHABET_UPPER].map((ch) => `${ch}✦`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}✦`), digits: [...ALPHABET_DIGITS].map((ch) => `${ch}✦`) },
+  { name: "Flower Cute", upper: [...ALPHABET_UPPER].map((ch) => `${ch}❀`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}❀`) },
+  { name: "Bow Ribbon", upper: [...ALPHABET_UPPER].map((ch) => `${ch}୨ৎ`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}୨ৎ`) },
+  { name: "Crown Royal", upper: [...ALPHABET_UPPER].map((ch) => `${ch}♛`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}♛`) },
+  { name: "Black Bubble", upper: alphabetFromRange(0x1f150, ALPHABET_UPPER) },
+  { name: "Dotted Circle", upper: [...ALPHABET_UPPER].map((ch) => `${ch}⃝`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}⃝`), digits: [...ALPHABET_DIGITS].map((ch) => `${ch}⃝`) },
+  { name: "Underline", upper: [...ALPHABET_UPPER].map((ch) => `${ch}̲`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}̲`), digits: [...ALPHABET_DIGITS].map((ch) => `${ch}̲`) },
+  { name: "Double Underline", upper: [...ALPHABET_UPPER].map((ch) => `${ch}̳`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}̳`) },
+  { name: "Strikethrough", upper: [...ALPHABET_UPPER].map((ch) => `${ch}̶`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}̶`) },
+  { name: "Wavy Line", upper: [...ALPHABET_UPPER].map((ch) => `${ch}̴`), lower: [...ALPHABET_LOWER].map((ch) => `${ch}̴`) },
+  { name: "Angel Wing", upper: [...ALPHABET_UPPER].map((ch) => `𓆩${ch}𓆪`), lower: [...ALPHABET_LOWER].map((ch) => `𓆩${ch}𓆪`) }
 ];
 
 
