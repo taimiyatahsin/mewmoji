@@ -10,6 +10,7 @@ const CATEGORIES = [
   { id: "nature", label: "🌸 Nature" },
   { id: "emojis", label: "🧸 Cute Picks" },
   { id: "combos", label: "⋆˚꩜｡ Combos" },
+  { id: "letters", label: "🔤 Aesthetic Letters" },
   { id: "smileys", label: "😀 Smileys" },
   { id: "people", label: "👋 People" },
   { id: "animals", label: "🐰 Animals" },
@@ -228,7 +229,7 @@ const NAME_TEMPLATES = [
 ];
 
 function buildGeneratedItems() {
-  const generated = { kaomoji: [], hearts: [], dividers: [], combos: [] };
+  const generated = { kaomoji: [], hearts: [], dividers: [], combos: [], letters: [], symbols: [] };
 
   const extraKaomoji = [
     "(˶ᵔ ᵕ ᵔ˶)♡", "(˵ •̀ ᴗ - ˵ ) ✧", "(˶˃𐃷˂˶)", "(˶ˆᗜˆ˵)", "(˶ᵔᗜᵔ˶)",
@@ -271,12 +272,147 @@ function buildGeneratedItems() {
     });
   });
 
+  // More aesthetic combos: new frames around the same cute centers.
+  const extraFrames = [
+    ["˚₊· ͟͟͞͞➳❥ ", " ˚₊·"], ["꒰ঌ ", " ໒꒱"], ["⋆˚࿔ ", " 𝜗𝜚˚⋆"],
+    ["𓍢ִ໋🌷͙֒ ", " 𓍢ִ໋🌷͙֒"], ["˗ˏˋ ", " ˎˊ˗"], ["꒰ ", " ꒱"],
+    ["˚ ༘♡ ⋆｡˚ ", " ˚｡⋆ ♡༘ ˚"], ["𖥔 ݁ ˖ ", " ˖ ݁ 𖥔"]
+  ];
+  extraFrames.forEach(([left, right]) => {
+    centers.forEach(([center, keyword]) => {
+      generated.combos.push([`${left}${center}${right}`, "Aesthetic combo", `combo aesthetic ${keyword}`]);
+    });
+  });
+
+  // Aesthetic alphabet: fancy letter styles, full sets and single letters.
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
+  const digits = "0123456789";
+  const fromRange = (base, alphabet, exceptions = {}) =>
+    [...alphabet].map((ch, i) => exceptions[ch] || String.fromCodePoint(base + i));
+  const letterStyles = [
+    { name: "Bold Serif", upper: fromRange(0x1d400, upper), lower: fromRange(0x1d41a, lower), digits: fromRange(0x1d7ce, digits) },
+    { name: "Italic Serif", upper: fromRange(0x1d434, upper), lower: fromRange(0x1d44e, lower, { h: "ℎ" }) },
+    { name: "Bold Italic", upper: fromRange(0x1d468, upper), lower: fromRange(0x1d482, lower) },
+    {
+      name: "Script Cursive",
+      upper: fromRange(0x1d49c, upper, { B: "ℬ", E: "ℰ", F: "ℱ", H: "ℋ", I: "ℐ", L: "ℒ", M: "ℳ", R: "ℛ" }),
+      lower: fromRange(0x1d4b6, lower, { e: "ℯ", g: "ℊ", o: "ℴ" })
+    },
+    { name: "Bold Script", upper: fromRange(0x1d4d0, upper), lower: fromRange(0x1d4ea, lower) },
+    {
+      name: "Fraktur Gothic",
+      upper: fromRange(0x1d504, upper, { C: "ℭ", H: "ℌ", I: "ℑ", R: "ℜ", Z: "ℨ" }),
+      lower: fromRange(0x1d51e, lower)
+    },
+    { name: "Bold Fraktur", upper: fromRange(0x1d56c, upper), lower: fromRange(0x1d586, lower) },
+    {
+      name: "Double Struck Outline",
+      upper: fromRange(0x1d538, upper, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" }),
+      lower: fromRange(0x1d552, lower),
+      digits: fromRange(0x1d7d8, digits)
+    },
+    { name: "Sans Serif", upper: fromRange(0x1d5a0, upper), lower: fromRange(0x1d5ba, lower), digits: fromRange(0x1d7e2, digits) },
+    { name: "Sans Bold", upper: fromRange(0x1d5d4, upper), lower: fromRange(0x1d5ee, lower), digits: fromRange(0x1d7ec, digits) },
+    { name: "Sans Italic", upper: fromRange(0x1d608, upper), lower: fromRange(0x1d622, lower) },
+    { name: "Sans Bold Italic", upper: fromRange(0x1d63c, upper), lower: fromRange(0x1d656, lower) },
+    { name: "Monospace Typewriter", upper: fromRange(0x1d670, upper), lower: fromRange(0x1d68a, lower), digits: fromRange(0x1d7f6, digits) },
+    {
+      name: "Circled Bubble",
+      upper: fromRange(0x24b6, upper),
+      lower: fromRange(0x24d0, lower),
+      digits: ["⓪", ...fromRange(0x2460, "123456789")]
+    },
+    { name: "Fullwidth Wide", upper: fromRange(0xff21, upper), lower: fromRange(0xff41, lower), digits: fromRange(0xff10, digits) },
+    { name: "Squared", upper: fromRange(0x1f130, upper) },
+    { name: "Negative Squared", upper: fromRange(0x1f170, upper) },
+    { name: "Regional Indicator Flag", upper: fromRange(0x1f1e6, upper) },
+    { name: "Parenthesized", lower: fromRange(0x249c, lower), digits: fromRange(0x2474, "123456789") },
+    { name: "Small Caps", lower: [..."ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡxʏᴢ"] },
+    {
+      name: "Superscript Tiny",
+      upper: [...upper].map((ch) => ({ A: "ᴬ", B: "ᴮ", D: "ᴰ", E: "ᴱ", G: "ᴳ", H: "ᴴ", I: "ᴵ", J: "ᴶ", K: "ᴷ", L: "ᴸ", M: "ᴹ", N: "ᴺ", O: "ᴼ", P: "ᴾ", R: "ᴿ", T: "ᵀ", U: "ᵁ", V: "ⱽ", W: "ᵂ" }[ch] || ch)),
+      lower: [..."ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ"],
+      digits: [..."⁰¹²³⁴⁵⁶⁷⁸⁹"]
+    },
+    {
+      name: "Subscript Tiny",
+      lower: [...lower].map((ch) => ({ a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" }[ch] || ch)),
+      digits: [..."₀₁₂₃₄₅₆₇₈₉"]
+    }
+  ];
+  letterStyles.forEach((style) => {
+    const keyword = `aesthetic letters alphabet font ${style.name.toLowerCase()}`;
+    if (style.upper) generated.letters.push([style.upper.join(""), `${style.name} alphabet A-Z`, `${keyword} uppercase set`]);
+    if (style.lower) generated.letters.push([style.lower.join(""), `${style.name} alphabet a-z`, `${keyword} lowercase set`]);
+    if (style.digits) generated.letters.push([style.digits.join(""), `${style.name} numbers 0-9`, `${keyword} digits numbers set`]);
+    (style.upper || []).forEach((value, i) => {
+      generated.letters.push([value, `${style.name} letter ${upper[i]}`, `${keyword} letter ${upper[i].toLowerCase()} uppercase`]);
+    });
+    (style.lower || []).forEach((value, i) => {
+      generated.letters.push([value, `${style.name} letter ${lower[i]}`, `${keyword} letter ${lower[i]} lowercase`]);
+    });
+    (style.digits || []).forEach((value, i) => {
+      generated.letters.push([value, `${style.name} number ${digits[i]}`, `${keyword} number digit ${digits[i]}`]);
+    });
+  });
+
+  const greekUpper = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ";
+  const greekLower = "αβγδεζηθικλμνξοπρςστυφχψω";
+  const greekNames = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "omicron", "pi", "rho", "sigma", "sigma final", "tau", "upsilon", "phi", "chi", "psi", "omega"];
+  generated.letters.push([greekUpper, "Greek alphabet capital", "aesthetic letters greek alphabet uppercase set"]);
+  generated.letters.push([greekLower, "Greek alphabet small", "aesthetic letters greek alphabet lowercase set"]);
+  [...greekUpper].forEach((value, i) => generated.letters.push([value, `Greek ${greekNames[i]} capital`, `aesthetic letters greek ${greekNames[i]}`]));
+  [...greekLower].forEach((value, i) => generated.letters.push([value, `Greek ${greekNames[i]} small`, `aesthetic letters greek ${greekNames[i]}`]));
+
+  const hiragana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
+  const katakana = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+  generated.letters.push([hiragana, "Hiragana alphabet", "aesthetic letters japanese hiragana kana alphabet set"]);
+  generated.letters.push([katakana, "Katakana alphabet", "aesthetic letters japanese katakana kana alphabet set"]);
+  [...hiragana].forEach((value) => generated.letters.push([value, "Hiragana letter", "aesthetic letters japanese hiragana kana"]));
+  [...katakana].forEach((value) => generated.letters.push([value, "Katakana letter", "aesthetic letters japanese katakana kana"]));
+
+  const cyrillicUpper = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+  const cyrillicLower = "абвгдежзийклмнопрстуфхцчшщъыьэюя";
+  generated.letters.push([cyrillicUpper, "Cyrillic alphabet capital", "aesthetic letters cyrillic alphabet uppercase set"]);
+  generated.letters.push([cyrillicLower, "Cyrillic alphabet small", "aesthetic letters cyrillic alphabet lowercase set"]);
+
+  // Thousands more Unicode symbols: arrows, shapes, math, cards, runes and more.
+  const symbolBlocks = [
+    ["Arrow", 0x2190, 0x21ff], ["Math operator", 0x2200, 0x22ff],
+    ["Technical symbol", 0x2300, 0x23ff], ["Enclosed number", 0x2460, 0x24ff],
+    ["Box drawing", 0x2500, 0x257f], ["Block element", 0x2580, 0x259f],
+    ["Geometric shape", 0x25a0, 0x25ff], ["Misc symbol", 0x2600, 0x26ff],
+    ["Dingbat", 0x2700, 0x27bf], ["Math symbol", 0x27c0, 0x27ef],
+    ["Supplemental arrow", 0x27f0, 0x27ff], ["Braille pattern", 0x2800, 0x28ff],
+    ["Supplemental arrow", 0x2900, 0x297f], ["Math symbol", 0x2980, 0x29ff],
+    ["Supplemental math", 0x2a00, 0x2aff], ["Symbol arrow", 0x2b00, 0x2bff],
+    ["Currency symbol", 0x20a0, 0x20bf], ["Letterlike symbol", 0x2100, 0x214f],
+    ["Number form", 0x2150, 0x218f], ["Rune letter", 0x16a0, 0x16ff],
+    ["CJK symbol", 0x3000, 0x303f], ["Mahjong domino card", 0x1f000, 0x1f02f],
+    ["Playing card", 0x1f0a0, 0x1f0ff], ["Enclosed supplement", 0x1f100, 0x1f1ff],
+    ["Enclosed ideographic", 0x1f200, 0x1f2ff], ["Alchemical symbol", 0x1f700, 0x1f77f],
+    ["Geometric shape", 0x1f780, 0x1f7ff], ["Supplemental arrow", 0x1f800, 0x1f8ff],
+    ["Supplemental symbol", 0x1f900, 0x1f9ff]
+  ];
+  symbolBlocks.forEach(([label, start, end]) => {
+    for (let cp = start; cp <= end; cp += 1) {
+      const value = String.fromCodePoint(cp);
+      generated.symbols.push([
+        value,
+        `${label} U+${cp.toString(16).toUpperCase()}`,
+        `symbol aesthetic ${label.toLowerCase()} unicode`
+      ]);
+    }
+  });
+
   return generated;
 }
 
 const GENERATED_ITEMS = buildGeneratedItems();
-const CURATED_ITEMS = Object.entries(RAW_ITEMS).flatMap(([category, items]) =>
-  [...items, ...(GENERATED_ITEMS[category] || [])].map(([value, name, keywords], index) => ({
+const ALL_CURATED_CATEGORIES = [...new Set([...Object.keys(RAW_ITEMS), ...Object.keys(GENERATED_ITEMS)])];
+const CURATED_ITEMS = ALL_CURATED_CATEGORIES.flatMap((category) =>
+  [...(RAW_ITEMS[category] || []), ...(GENERATED_ITEMS[category] || [])].map(([value, name, keywords], index) => ({
     id: `${category}-${index}`,
     value,
     name,
