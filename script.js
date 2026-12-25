@@ -527,6 +527,60 @@ function buildGeneratedItems() {
     generated.symbols.push([value, `Math fraction ${value}`, "math mathematics fraction sign"]);
   });
 
+
+  // Aesthetic styles seen on emoji collection sites: wings, ocean, music,
+  // bow dividers, sparkle frames and cute kaomoji variants.
+  const aestheticFrames = [
+    ["⋆. 𐙚˚࿔ ", " 𝜗𝜚˚⋆"], ["˚₊‧꒰ა ", " ໒꒱ ‧₊˚"], ["⋆˚꩜｡ ", " ⋆˚꩜｡"],
+    ["𓂃 ࣪ ִֶָ ", " ་༘࿐"], ["˚˖𓍢ִ໋ ", " ✧˚."], ["⋆.˚✮ ", " ✮˚.⋆"],
+    ["꒰১ ", " ໒꒱"], ["*ੈ✩‧₊˚༺ ", " ༻*ੈ✩‧₊˚"], ["⊹₊˚‧︵‿₊୨ ", " ୧₊‿︵‧˚₊⊹"],
+    ["⋆｡‧˚ʚ ", " ɞ˚‧｡⋆"], ["✦•┈๑⋅⋯ ", " ⋯⋅๑┈•✦"], ["𓆩 ", " 𓆪"],
+    ["꧁ ", " ꧂"], ["「 ✦ ", " ✦ 」"], ["⏔⏔⏔ ꒰ ", " ꒱ ⏔⏔⏔"],
+    [". ݁₊ ⊹ . ", " . ⊹ ₊ ݁."], ["꒷꒦︶꒷꒦︶ ๋ ࣭ ⭑ ", " ꒷꒦"], ["⋆⭒˚.⋆ ", " ⋆⭒˚.⋆"]
+  ];
+  const aestheticCenters = [
+    ["🪽","angel wing"],["𓇼","ocean shell"],["𓆉","turtle ocean"],["𓆝","fish ocean"],
+    ["𝄞","music clef"],["𝄢","music bass"],["🎀","bow"],["🧸","teddy bear"],
+    ["🌷","tulip"],["🌸","sakura flower"],["🦢","swan"],["🦋","butterfly"],
+    ["♡","heart"],["ᥫ᭡","heart love"],["✮","star"],["𐙚","bow cute"],
+    ["𝜗ৎ","bow ribbon"],["୨ৎ","bow divider"],["۶ৎ","bow divider"],["౨ৎ","bow divider"],
+    ["❀","flower"],["✿","flower"],["☘︎","clover"],["❄︎","snowflake"],
+    ["☃︎","snowman"],["🎄","christmas tree"],["🪐","planet"],["🌙","moon"],
+    ["☁︎","cloud"],["🫧","bubble"],["🍓","strawberry"],["🍒","cherry"],
+    ["🐇","rabbit"],["🐾","paw"],["🎧","headphone music"],["🕯","candle"],
+    ["🪷","lotus"],["🧿","evil eye"],["♱","cross"],["✞","cross"],
+    ["⚜️","fleur"],["♛","crown"],["♕","crown"],["𖤐","star dark"]
+  ];
+  aestheticFrames.forEach(([left, right]) => {
+    aestheticCenters.forEach(([center, keyword]) => {
+      generated.combos.push([`${left}${center}${right}`, "Aesthetic combo", `combo aesthetic ${keyword} emojidb style`]);
+    });
+  });
+
+  const dividerMiddles = ["୨ৎ","۶ৎ","౨ৎ","୨୧","♡","✿","❀","𐙚","𝜗ৎ","✮","★","☆","♱","✞","𝄞","𓇼","🪽","🎀","ᥫ᭡","꩜","⟡","⊹","❄︎","☘︎"];
+  const dividerLines = ["────","──────","─ ─ ─","┈┈┈┈","•┈┈┈┈","⋯ ⋯","﹏﹏﹏","⏔⏔⏔","꒷꒦︶꒷꒦︶","✦•┈","┈•✦"];
+  dividerLines.forEach((line) => {
+    dividerMiddles.forEach((middle) => {
+      generated.dividers.push([`${line}${middle}${line}`, "Aesthetic divider", "divider aesthetic bow line separator"]);
+    });
+  });
+
+  const kaomojiEyes = ["˶• ༝ •˶","˃ ᵕ ˂","˶ᵔ ᵕ ᵔ˶","´ ꒳ `","˶• . • ⑅","..ᐢ","˃ ⤙ ˂","ᴗ͈ . ᴗ͈","• ˕ •",">⩊<","˶>⩊<˶","ᵕ ᵕ","•ﻌ•","^. .^","˘ ᵕ ˘","◕ ᵕ ◕","•̀ ᵕ •́","╥﹏╥","˵˃ ᗜ ˂˵","•̀ᴗ•́"];
+  const kaomojiWraps = [["૮꒰ ","꒱ა"],["૮₍ ","₎ა"],["₍ ","₎"],["( "," )"],["⸜( "," )⸝"],["꒰ ","꒱"],["≽","≼"],["⚞","⚟"]];
+  kaomojiWraps.forEach(([left, right]) => {
+    kaomojiEyes.forEach((eyes) => {
+      generated.kaomoji.push([`${left}${eyes}${right}`, "Cute kaomoji", "kaomoji cute cat bear face aesthetic"]);
+      generated.kaomoji.push([`${left}${eyes}${right} ♡`, "Cute kaomoji heart", "kaomoji cute heart love face aesthetic"]);
+    });
+  });
+
+  const nameWords = ["name","kitty","angel","love","dream","star","moon","baby","princess","queen","king","hello","sweet","cute","magic","fairy"];
+  aestheticFrames.slice(0, 10).forEach(([left, right]) => {
+    nameWords.forEach((word) => {
+      generated.combos.push([`${left}${word}${right}`, "Aesthetic name frame", `combo aesthetic name frame ${word} username`]);
+    });
+  });
+
   // Thousands more Unicode symbols: arrows, shapes, math, cards, runes and more.
   const symbolBlocks = [
     ["Arrow", 0x2190, 0x21ff], ["Math operator", 0x2200, 0x22ff],
