@@ -492,9 +492,11 @@ function visibleItems() {
   }
 
   if (!query) return items;
-  return items.filter((item) =>
-    `${item.value} ${item.name} ${item.keywords} ${categoryLabel(item.category)}`.toLowerCase().includes(query)
-  );
+  const tokens = query.split(/\s+/).filter(Boolean);
+  return items.filter((item) => {
+    const haystack = `${item.value} ${item.name} ${item.keywords} ${categoryLabel(item.category)}`.toLowerCase();
+    return tokens.every((token) => haystack.includes(token));
+  });
 }
 
 function renderCategories() {
