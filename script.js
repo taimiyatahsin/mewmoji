@@ -286,6 +286,31 @@ const LETTER_STYLES = [
   }
 ];
 
+
+const BANGLA_VOWELS = [..."অআইঈউঊঋএঐওঔ"];
+const BANGLA_CONSONANTS = ["ক","খ","গ","ঘ","ঙ","চ","ছ","জ","ঝ","ঞ","ট","ঠ","ড","ঢ","ণ","ত","থ","দ","ধ","ন","প","ফ","ব","ভ","ম","য","র","ল","শ","ষ","স","হ","ড়","ঢ়","য়","ৎ","ং","ঃ","ঁ"];
+const BANGLA_DIGITS = [..."০১২৩৪৫৬৭৮৯"];
+const BANGLA_WORDS = ["ভালোবাসা","স্বপ্ন","চাঁদ","ফুল","মেঘ","বৃষ্টি","প্রজাপতি","জোনাকি","শিশির","কবিতা","মায়া","আলো","নদী","আকাশ","তারা","হৃদয়","স্মৃতি","বসন্ত","শরৎ","পাখি","মিষ্টি","সুন্দর","আদর","হাসি"];
+const GREEK_STYLES = [
+  { name: "Greek Bold", upper: [..."𝚨𝚩𝚪𝚫𝚬𝚭𝚮𝚯𝚰𝚱𝚲𝚳𝚴𝚵𝚶𝚷𝚸𝚺𝚻𝚼𝚽𝚾𝚿𝛀"], lower: [..."𝛂𝛃𝛄𝛅𝛆𝛇𝛈𝛉𝛊𝛋𝛌𝛍𝛎𝛏𝛐𝛑𝛒𝛓𝛔𝛕𝛖𝛗𝛘𝛙𝛚"] },
+  { name: "Greek Italic", upper: [..."𝛢𝛣𝛤𝛥𝛦𝛧𝛨𝛩𝛪𝛫𝛬𝛭𝛮𝛯𝛰𝛱𝛲𝛴𝛵𝛶𝛷𝛸𝛹𝛺"], lower: [..."𝛼𝛽𝛾𝛿𝜀𝜁𝜂𝜃𝜄𝜅𝜆𝜇𝜈𝜉𝜊𝜋𝜌𝜍𝜎𝜏𝜐𝜑𝜒𝜓𝜔"] },
+  { name: "Greek Bold Italic", upper: [..."𝜜𝜝𝜞𝜟𝜠𝜡𝜢𝜣𝜤𝜥𝜦𝜧𝜨𝜩𝜪𝜫𝜬𝜮𝜯𝜰𝜱𝜲𝜳𝜴"], lower: [..."𝜶𝜷𝜸𝜹𝜺𝜻𝜼𝜽𝜾𝜿𝝀𝝁𝝂𝝃𝝄𝝅𝝆𝝇𝝈𝝉𝝊𝝋𝝌𝝍𝝎"] },
+  { name: "Greek Sans Bold", upper: [..."𝝖𝝗𝝘𝝙𝝚𝝛𝝜𝝝𝝞𝝟𝝠𝝡𝝢𝝣𝝤𝝥𝝦𝝨𝝩𝝪𝝫𝝬𝝭𝝮"], lower: [..."𝝰𝝱𝝲𝝳𝝴𝝵𝝶𝝷𝝸𝝹𝝺𝝻𝝼𝝽𝝾𝝿𝞀𝞁𝞂𝞃𝞄𝞅𝞆𝞇𝞈"] },
+  { name: "Greek Sans Bold Italic", upper: [..."𝞐𝞑𝞒𝞓𝞔𝞕𝞖𝞗𝞘𝞙𝞚𝞛𝞜𝞝𝞞𝞟𝞠𝞢𝞣𝞤𝞥𝞦𝞧𝞨"], lower: [..."𝞪𝞫𝞬𝞭𝞮𝞯𝞰𝞱𝞲𝞳𝞴𝞵𝞶𝞷𝞸𝞹𝞺𝞻𝞼𝞽𝞾𝞿𝟀𝟁𝟂"] }
+];
+const JAPANESE_HIRAGANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"];
+const JAPANESE_KATAKANA = [..."アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"];
+const JAPANESE_HALFWIDTH = [..."ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ"];
+const JAPANESE_KANJI = [
+  ["愛","love"],["夢","dream"],["星","star"],["月","moon"],["花","flower"],["雪","snow"],
+  ["心","heart"],["空","sky"],["海","sea"],["森","forest"],["桜","sakura"],["光","light"],
+  ["風","wind"],["雨","rain"],["虹","rainbow"],["蝶","butterfly"],["猫","cat"],["兎","rabbit"],
+  ["鳥","bird"],["魚","fish"],["雲","cloud"],["山","mountain"],["川","river"],["春","spring"],
+  ["夏","summer"],["秋","autumn"],["冬","winter"],["夜","night"],["朝","morning"],["夕","evening"],
+  ["姫","princess"],["王子","prince"],["魔法","magic"],["天使","angel"],["妖精","fairy"],["宝石","jewel"]
+];
+const JAPANESE_SYMBOLS = [..."〒〓〄々〆〇〰〽〻〼〾〿ゝゞヽヾ゛゜"];
+
 function buildGeneratedItems() {
   const generated = { kaomoji: [], hearts: [], dividers: [], combos: [], letters: [], symbols: [] };
 
@@ -380,6 +405,69 @@ function buildGeneratedItems() {
   const cyrillicLower = "абвгдежзийклмнопрстуфхцчшщъыьэюя";
   generated.letters.push([cyrillicUpper, "Cyrillic alphabet capital", "aesthetic letters cyrillic alphabet uppercase set"]);
   generated.letters.push([cyrillicLower, "Cyrillic alphabet small", "aesthetic letters cyrillic alphabet lowercase set"]);
+
+
+  // Beautiful Bangla letters, Greek styles and Japanese aesthetic.
+  const decorFrames = [
+    ["꒰ ", " ꒱"], ["⋆˚ ", " ˚⋆"], ["♡ ", " ♡"],
+    ["˚₊· ", " ·₊˚"], ["✿ ", " ✿"], ["𓍢ִ໋ ", " 𓍢ִ໋"]
+  ];
+  const banglaLetters = [...BANGLA_VOWELS, ...BANGLA_CONSONANTS];
+  generated.letters.push([BANGLA_VOWELS.join(" "), "Bangla vowels", "aesthetic letters bangla bengali vowels alphabet set"]);
+  generated.letters.push([BANGLA_CONSONANTS.join(" "), "Bangla consonants", "aesthetic letters bangla bengali consonants alphabet set"]);
+  generated.letters.push([BANGLA_DIGITS.join(" "), "Bangla numbers", "aesthetic letters bangla bengali digits numbers set"]);
+  banglaLetters.forEach((value) => {
+    generated.letters.push([value, `Bangla letter ${value}`, "aesthetic letters bangla bengali alphabet sundor okkhor"]);
+    decorFrames.forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated Bangla ${value}`, "aesthetic letters bangla bengali decorated sundor okkhor combo"]);
+    });
+  });
+  BANGLA_DIGITS.forEach((value) => {
+    generated.letters.push([value, `Bangla number ${value}`, "aesthetic letters bangla bengali digit number"]);
+  });
+  BANGLA_WORDS.forEach((word) => {
+    generated.letters.push([word, `Bangla word ${word}`, "aesthetic letters bangla bengali beautiful word sundor"]);
+    decorFrames.slice(0, 3).forEach(([left, right]) => {
+      generated.letters.push([`${left}${word}${right}`, `Decorated Bangla word ${word}`, "aesthetic letters bangla bengali decorated word combo sundor"]);
+    });
+  });
+
+  GREEK_STYLES.forEach((style) => {
+    const keyword = `aesthetic letters greek alphabet font ${style.name.toLowerCase()}`;
+    generated.letters.push([style.upper.join(""), `${style.name} alphabet capital`, `${keyword} uppercase set`]);
+    generated.letters.push([style.lower.join(""), `${style.name} alphabet small`, `${keyword} lowercase set`]);
+    style.upper.forEach((value, i) => {
+      generated.letters.push([value, `${style.name} letter ${greekNames[i]}`, `${keyword} ${greekNames[i]} capital`]);
+    });
+    style.lower.forEach((value, i) => {
+      generated.letters.push([value, `${style.name} letter ${greekNames[i]}`, `${keyword} ${greekNames[i]} small`]);
+    });
+  });
+  [...greekUpper, ...greekLower].forEach((value) => {
+    decorFrames.slice(0, 4).forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated Greek ${value}`, "aesthetic letters greek decorated combo"]);
+    });
+  });
+
+  generated.letters.push([JAPANESE_HALFWIDTH.join(""), "Halfwidth katakana alphabet", "aesthetic letters japanese halfwidth katakana kana set"]);
+  JAPANESE_HALFWIDTH.forEach((value) => {
+    generated.letters.push([value, "Halfwidth katakana letter", "aesthetic letters japanese halfwidth katakana kana"]);
+  });
+  generated.letters.push([JAPANESE_KANJI.map(([value]) => value).join(""), "Aesthetic kanji set", "aesthetic letters japanese kanji beautiful set"]);
+  JAPANESE_KANJI.forEach(([value, meaning]) => {
+    generated.letters.push([value, `Kanji ${meaning}`, `aesthetic letters japanese kanji ${meaning}`]);
+    decorFrames.slice(0, 3).forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated kanji ${meaning}`, `aesthetic letters japanese kanji decorated ${meaning} combo`]);
+    });
+  });
+  [...JAPANESE_HIRAGANA, ...JAPANESE_KATAKANA].forEach((value) => {
+    decorFrames.slice(0, 4).forEach(([left, right]) => {
+      generated.letters.push([`${left}${value}${right}`, `Decorated Japanese ${value}`, "aesthetic letters japanese kana decorated combo"]);
+    });
+  });
+  JAPANESE_SYMBOLS.forEach((value) => {
+    generated.letters.push([value, `Japanese symbol ${value}`, "aesthetic letters japanese symbol mark"]);
+  });
 
   // Thousands more Unicode symbols: arrows, shapes, math, cards, runes and more.
   const symbolBlocks = [
@@ -661,11 +749,47 @@ document.querySelector("#copyAlphabetSet").addEventListener("click", () => {
   copyText(set);
 });
 
+
+function renderLetterButtons(elementId, values, label) {
+  const el = document.querySelector(elementId);
+  el.innerHTML = "";
+  values.forEach((value) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "alphabet-letter";
+    button.textContent = value;
+    button.setAttribute("aria-label", `Copy ${label} ${value}`);
+    button.addEventListener("click", () => copyText(value));
+    el.append(button);
+  });
+}
+
+function renderWorldAlphabets() {
+  renderLetterButtons("#banglaGrid", [...BANGLA_VOWELS, ...BANGLA_CONSONANTS, ...BANGLA_DIGITS], "Bangla letter");
+  renderLetterButtons("#banglaWords", BANGLA_WORDS, "Bangla word");
+  const greekEl = document.querySelector("#greekStyles");
+  greekEl.innerHTML = "";
+  GREEK_STYLES.forEach((style) => {
+    [style.upper, style.lower].forEach((values) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "alphabet-set-row";
+      button.textContent = `${style.name}: ${values.join("")}`;
+      button.setAttribute("aria-label", `Copy ${style.name} alphabet set`);
+      button.addEventListener("click", () => copyText(values.join("")));
+      greekEl.append(button);
+    });
+  });
+  renderLetterButtons("#japaneseGrid", [...JAPANESE_HIRAGANA, ...JAPANESE_KATAKANA, ...JAPANESE_HALFWIDTH], "Japanese kana");
+  renderLetterButtons("#kanjiGrid", JAPANESE_KANJI.map(([value]) => value), "kanji");
+}
+
 function render() {
   renderCategories();
   renderGrid();
   renderNameStyles();
   renderAlphabet();
+  renderWorldAlphabets();
 }
 
 async function copyText(text) {
