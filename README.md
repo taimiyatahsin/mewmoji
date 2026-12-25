@@ -6,7 +6,7 @@ Mewmoji is a cute aesthetic emoji, kaomoji, symbol and name-decoration library. 
 
 ## Features
 
-- 13,776 emojis, aesthetic letters, kaomoji, symbols, dividers and aesthetic combos across 18 categories
+- 14,797 emojis, aesthetic letters, kaomoji, symbols, dividers and aesthetic combos across 18 categories
 - Full Unicode emoji collection: smileys, people, animals, food, travel, activities, objects, symbols and flags
 - Aesthetic alphabet in 22 letter styles: script cursive, fraktur gothic, double-struck outline, circled bubble, squared, small caps, superscript and more, with full A-Z, a-z and 0-9 sets plus single letters
 - Separate Aesthetic Alphabet section with style picker, name converter and tap-to-copy letter grids

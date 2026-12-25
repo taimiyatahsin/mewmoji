@@ -581,6 +581,24 @@ function buildGeneratedItems() {
     });
   });
 
+
+  // Popular emoji combos like copy-paste emoji sites, plus newest faces.
+  generated.combos.push(["🫪", "Distorted face", "emoji face distorted new"]);
+  const comboFaces = ["🥹","🥺","😭","🥰","😍","🫠","😴","🤭","🫣","🥳","😎","🤯","😳","🥲","🙈","🫶","💅","👑","🧸","🐰","🐱","🦋","🌸","🎀"];
+  const comboExtras = ["✨","💗","🩷","♡","⋆","🎀","🌷","🫧","⭐","💫","🪽","🍓","🧸","🌙","☁️","💖","🖤","🤍","🩵","💜"];
+  comboFaces.forEach((face) => {
+    comboExtras.forEach((extra) => {
+      generated.combos.push([`${face}${extra}`, "Popular emoji combo", "combo popular emoji cute copy paste"]);
+      generated.combos.push([`${extra}${face}${extra}`, "Popular emoji combo", "combo popular emoji cute copy paste frame"]);
+    });
+  });
+  const heartColors = ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","🩷","🩵","🩶","💗","💖","💘","💝","💕","💞","💓","💟"];
+  heartColors.forEach((heart) => {
+    generated.combos.push([`${heart}✨`, "Heart sparkle combo", "combo heart sparkle love popular"]);
+    generated.combos.push([`✨${heart}✨`, "Heart sparkle combo", "combo heart sparkle love popular frame"]);
+    generated.combos.push([`${heart}${heart}${heart}`, "Triple heart combo", "combo heart triple love popular"]);
+  });
+
   // Thousands more Unicode symbols: arrows, shapes, math, cards, runes and more.
   const symbolBlocks = [
     ["Arrow", 0x2190, 0x21ff], ["Math operator", 0x2200, 0x22ff],
