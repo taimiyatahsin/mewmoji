@@ -766,7 +766,6 @@ function renderLetterButtons(elementId, values, label) {
 
 function renderWorldAlphabets() {
   renderLetterButtons("#banglaGrid", [...BANGLA_VOWELS, ...BANGLA_CONSONANTS, ...BANGLA_DIGITS], "Bangla letter");
-  renderLetterButtons("#banglaWords", BANGLA_WORDS, "Bangla word");
   const greekEl = document.querySelector("#greekStyles");
   greekEl.innerHTML = "";
   GREEK_STYLES.forEach((style) => {
