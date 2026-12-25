@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mewmoji is a cute aesthetic emoji, kaomoji, symbol and name-decoration library. Search, tap and copy.">
+  <meta name="theme-color" content="#fff7fb">
+  <title>Mewmoji — Aesthetic Emoji &amp; Symbol Library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <span class="float-symbol symbol-one">⋆˚꩜｡</span>
+    <span class="float-symbol symbol-two">𝜗𝜚</span>
+    <span class="float-symbol symbol-three">𐙚</span>
+    <span class="float-symbol symbol-four">♡</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Mewmoji home">
+      <span class="brand-mark" aria-hidden="true">🎀</span>
+      <span>Mewmoji</span>
+    </a>
+    <nav class="header-actions" aria-label="Page actions">
+      <a href="#library">Library</a>
+      <a href="#name-decorator">Name Decorator</a>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to dark theme">☾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">⋆.𐙚˚࿔ copy · paste · sparkle 𝜗𝜚˚⋆</p>
+      <h1>Cute symbols for<br><span>every little mood.</span></h1>
+      <p class="hero-copy">Search aesthetic emojis, kaomoji, dividers and tiny decorations. Tap any card to copy it instantly.</p>
+
+      <div class="search-shell">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search bow, cat, star, music, divider…" autocomplete="off" aria-label="Search Mewmoji library">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="hero-actions">
+        <button id="surpriseButton" class="primary-button" type="button">✦ Surprise me</button>
+        <a class="secondary-button" href="#name-decorator">Decorate my name</a>
+      </div>
+
+      <div id="spotlight" class="spotlight" hidden>
+        <div>
+          <p>Your random pick</p>
+          <strong id="spotlightValue"></strong>
+        </div>
+        <button id="spotlightCopy" type="button">Copy</button>
+      </div>
+
+      <dl class="stats" aria-label="Library statistics">
+        <div><dt id="totalCount">0</dt><dd>cute pieces</dd></div>
+        <div><dt id="categoryCount">0</dt><dd>categories</dd></div>
+        <div><dt>1 tap</dt><dd>to copy</dd></div>
+      </dl>
+    </section>
+
+    <section id="library" class="library" aria-labelledby="libraryTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The library</p>
+          <h2 id="libraryTitle">Find your sparkle</h2>
+        </div>
+        <p id="resultCount" class="result-count" aria-live="polite"></p>
+      </div>
+
+      <div id="categoryBar" class="category-bar" role="tablist" aria-label="Emoji categories"></div>
+      <div id="emojiGrid" class="emoji-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span aria-hidden="true">૮꒰ ˶• ༝ •˶꒱ა</span>
+        <h3>Nothing found</h3>
+        <p>Try “heart”, “cat”, “bow”, “star” or clear the search.</p>
+        <button id="clearSearch" type="button">Clear search</button>
+      </div>
+    </section>
+
+    <section id="name-decorator" class="decorator" aria-labelledby="decoratorTitle">
+      <div class="decorator-copy">
+        <p class="eyebrow">Name decorator</p>
+        <h2 id="decoratorTitle">Make your name<br>look dreamy.</h2>
+        <p>Type a name, username or tiny word. Every style updates instantly — tap one to copy.</p>
+        <label for="nameInput">Your name</label>
+        <input id="nameInput" type="text" maxlength="32" value="name" autocomplete="off" placeholder="Type your name">
+        <button id="shuffleStyles" class="secondary-button" type="button">Shuffle styles</button>
+      </div>
+      <div id="nameStyles" class="name-styles"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>🎀 Mewmoji</span>
+    <span>Made for cute profiles, captions and usernames.</span>
+    <a href="https://github.com/taimiyatahsin/mewmoji" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied ♡</div>
+  <script src="script.js"></script>
+</body>
+</html>
