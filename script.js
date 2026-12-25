@@ -584,6 +584,9 @@ function buildGeneratedItems() {
 
   // Popular emoji combos like copy-paste emoji sites, plus newest faces.
   generated.combos.push(["🫪", "Distorted face", "emoji face distorted new"]);
+  [["🫈","Hairy creature"],["🪎","Treasure chest"],["🫜","Root vegetable"],["🛘","Landslide"],["🪊","Trombone"],["🫯","Fight cloud"]].forEach(([value, name]) => {
+    generated.combos.push([value, name, `emoji new ${name.toLowerCase()}`]);
+  });
   const comboFaces = ["🥹","🥺","😭","🥰","😍","🫠","😴","🤭","🫣","🥳","😎","🤯","😳","🥲","🙈","🫶","💅","👑","🧸","🐰","🐱","🦋","🌸","🎀"];
   const comboExtras = ["✨","💗","🩷","♡","⋆","🎀","🌷","🫧","⭐","💫","🪽","🍓","🧸","🌙","☁️","💖","🖤","🤍","🩵","💜"];
   comboFaces.forEach((face) => {
