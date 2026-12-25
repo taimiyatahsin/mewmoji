@@ -6,16 +6,20 @@ Mewmoji is a cute aesthetic emoji, kaomoji, symbol and name-decoration library. 
 
 ## Features
 
-- 160 curated emojis, kaomoji, symbols, dividers and aesthetic combos
-- Search by name or keyword, such as `bow`, `cat`, `star` or `music`
-- Categories for kaomoji, hearts and stars, bows and angels, dividers, music, nature, emojis and combos
+- 4,457 emojis, kaomoji, symbols, dividers and aesthetic combos
+- Full Unicode emoji collection: smileys, people, animals, food, travel, activities, objects, symbols and flags
+- Aesthetic categories for kaomoji, hearts and stars, bows and angels, dividers, music, nature, cute picks and combos
+- Search by name or keyword, such as `bow`, `cat`, `star`, `music` or `flag`
 - One-tap copy with a confirmation toast
 - Favorites and recently copied items saved in the browser
 - Random “Surprise me” picker
 - Name Decorator with 24 dreamy username and profile-name styles
+- Show-more pagination so thousands of cards stay fast
 - Light and dark themes
 - Responsive, keyboard-friendly and reduced-motion aware
 - No build step and no external assets
+
+Emoji names and grouping follow the Unicode Consortium emoji test data (UTS #51), with Emoji 16.0 additions. The aesthetic combos and dividers are generated from curated symbol frames.
 
 ## Run locally
 
@@ -41,5 +45,6 @@ mewmoji/
 ├── index.html
 ├── style.css
 ├── script.js
+├── emojis-data.js
 └── README.md
 ```

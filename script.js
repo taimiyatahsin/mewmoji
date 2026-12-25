@@ -8,8 +8,17 @@ const CATEGORIES = [
   { id: "dividers", label: "─ Dividers" },
   { id: "music", label: "♪ Music" },
   { id: "nature", label: "🌸 Nature" },
-  { id: "emojis", label: "🧸 Emojis" },
-  { id: "combos", label: "⋆˚꩜｡ Combos" }
+  { id: "emojis", label: "🧸 Cute Picks" },
+  { id: "combos", label: "⋆˚꩜｡ Combos" },
+  { id: "smileys", label: "😀 Smileys" },
+  { id: "people", label: "👋 People" },
+  { id: "animals", label: "🐰 Animals" },
+  { id: "food", label: "🍓 Food" },
+  { id: "travel", label: "✈️ Travel" },
+  { id: "activities", label: "⚽ Activities" },
+  { id: "objects", label: "💡 Objects" },
+  { id: "symbols", label: "🔣 Symbols" },
+  { id: "flags", label: "🏳️ Flags" }
 ];
 
 const RAW_ITEMS = {
@@ -218,8 +227,56 @@ const NAME_TEMPLATES = [
   "⋆꙳•❅‧*₊⋆ {name} ⋆₊*‧❅•꙳⋆"
 ];
 
-const ITEMS = Object.entries(RAW_ITEMS).flatMap(([category, items]) =>
-  items.map(([value, name, keywords], index) => ({
+function buildGeneratedItems() {
+  const generated = { kaomoji: [], hearts: [], dividers: [], combos: [] };
+
+  const extraKaomoji = [
+    "(˶ᵔ ᵕ ᵔ˶)♡", "(˵ •̀ ᴗ - ˵ ) ✧", "(˶˃𐃷˂˶)", "(˶ˆᗜˆ˵)", "(˶ᵔᗜᵔ˶)",
+    "(˶˃ ᵕ ˂˶) .ᐟ.ᐟ", "(˶ᵔ ᵕ ᵔ˶) ‹𝟹", "(˶˃⤙˂˶)", "(˶˃ ᵕ ˂˶)♡", "(˶ᵔ ᵕ ᵔ˶)✧",
+    "૮꒰ྀི ˶• ༝ •˶꒱ྀིა", "૮₍ ˶• ༝ •˶ ₎ა", "૮꒰ ˶ᵔ ᵕ ᵔ˶ ꒱ა", "૮₍˶ᵔ ᵕ ᵔ˶₎ა",
+    "(˶˃𐃷˂˶)♡", "(˶ᵔᗜᵔ˶)♡", "(˶˃ ᵕ ˂˶)✿", "(˶ᵔ ᵕ ᵔ˶)🎀", "(˶˃ ᵕ ˂˶)🌸",
+    "₍ᐢ. ̫.ᐢ₎", "₍ᐢ- ̫-ᐢ₎", "ᐢ. ̫.ᐢ", "(˶˃𐃷˂˶)✧", "(˶ᵔ ᵕ ᵔ˶)⋆",
+    "(˶˃ ᵕ ˂˶)⋆.˚", "(˶ᵔᗜᵔ˶)✿", "(˶˃𐃷˂˶)🎀", "(˶ᵔ ᵕ ᵔ˶)🌷", "(˶˃ ᵕ ˂˶)🧸",
+    "(˶ᵔ ᵕ ᵔ˶)🪽"
+  ];
+  extraKaomoji.forEach((value) => generated.kaomoji.push([value, "Cute kaomoji", "kaomoji cute face blush happy"]));
+
+  const extraSymbols = "♡ ♥ ❥ ❦ ❧ ღ ۵ ᥫ᭡ ꨄ︎ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ★ ☆ ⍟ ⍣ ⍤ ⍥ ⍨ ⍩ ⍪ ⍫ ⍬ ⍭ ⍮ ⍯ ⍰ ⍱ ⍲ ⍳ ⍴ ⍵ ⍶ ⍷ ⍸ ⍹ ⍺ ⍻ ⍼ ⍽ ⍾ ⍿ ⎈ ⎉ ⎊ ⎋ ⎌ ⎍ ⎎ ⎏ ⎐ ⎑ ⎒ ⎓ ⎔ ⎕ ⎖ ⎗ ⎘ ⎙ ⎚ ⎛ ⎜ ⎝ ⎞ ⎟ ⎠ ⎡ ⎢ ⎣ ⎤ ⎥ ⎦ ⎧ ⎨ ⎩ ⎪ ⎫ ⎬ ⎭ ⎮ ⎯ ⎰ ⎱ ⎲ ⎳ ⎴ ⎵ ⎶ ⎷ ⎸ ⎹ ⎺ ⎻ ⎼ ⎽ ⎾ ⎿ ⏀ ⏁ ⏂ ⏃ ⏄ ⏅ ⏆ ⏇ ⏈ ⏉ ⏊ ⏋ ⏌ ⏍ ⏎ ⏏ ⏐ ⏑ ⏒ ⏓ ⏔ ⏕ ⏖ ⏗ ⏘ ⏙ ⏚ ⏛ ⏜ ⏝ ⏞ ⏟ ⏠ ⏡ ⏢ ⏣ ⏤ ⏥ ⏦ ⏧ ⏨ ⏩ ⏪ ⏫ ⏬ ⏭ ⏮ ⏯ ⏰ ⏱ ⏲ ⏳ ⏴ ⏵ ⏶ ⏷ ⏸ ⏹ ⏺ ⏻ ⏼ ⏽ ⏾ ⏿".split(" ");
+  extraSymbols.forEach((value) => generated.hearts.push([value, "Aesthetic symbol", "symbol heart star aesthetic"]));
+
+  const dividerMarks = ["─", "⋆", "✦", "♡", "୨ৎ", "𐙚", "🌸", "🎀", "✿", "⟡", "𝜗𝜚", "🪽"];
+  dividerMarks.forEach((mark) => {
+    generated.dividers.push([`${mark.repeat(3)} ${mark} ${mark.repeat(3)}`, "Pattern divider", "divider line pattern aesthetic"]);
+    generated.dividers.push([`⋆.˚ ${mark} ˚.⋆`, "Sparkle divider", "divider sparkle aesthetic"]);
+    generated.dividers.push([`──── ${mark} ────`, "Line divider", "divider line aesthetic"]);
+  });
+
+  const frames = [
+    ["⋆.𐙚˚࿔ ", " 𝜗𝜚˚⋆"], ["˚₊‧꒰ა ", " ໒꒱ ‧₊˚"], ["⋆˚꩜｡ ", " ✮⋆˙"],
+    ["🎀 ", " 🎀"], ["♡ ", " ♡"], ["˚˖𓍢ִ໋ ", " ✧˚."],
+    ["𓆩♡𓆪 ", " 𓆩♡𓆪"], ["⋆.˚✮ ", " ✮˚.⋆"], ["🌸 ", " 🌸"],
+    ["🧸ྀི ", " 🧸ྀི"], ["🪽 ", " 🪽"], ["⋆⭒˚.⋆ ", " ⋆⭒˚.⋆"]
+  ];
+  const centers = [
+    ["🧸", "teddy bear"], ["🎀", "bow ribbon"], ["🌸", "sakura flower"], ["🦋", "butterfly"],
+    ["🐰", "bunny rabbit"], ["🐱", "cat kitty"], ["🍓", "strawberry"], ["🍒", "cherry"],
+    ["🌷", "tulip flower"], ["🪷", "lotus flower"], ["🦢", "swan"], ["🪽", "angel wing"],
+    ["🎧", "headphones music"], ["🌙", "moon night"], ["⭐", "star"], ["💗", "pink heart love"],
+    ["🫧", "bubbles"], ["🍰", "cake sweet"], ["🧁", "cupcake sweet"], ["☕", "coffee"],
+    ["📷", "camera photo"], ["💌", "love letter"], ["🔮", "crystal magic"], ["🪐", "planet space"]
+  ];
+  frames.forEach(([left, right]) => {
+    centers.forEach(([center, keyword]) => {
+      generated.combos.push([`${left}${center}${right}`, "Aesthetic combo", `combo aesthetic ${keyword}`]);
+    });
+  });
+
+  return generated;
+}
+
+const GENERATED_ITEMS = buildGeneratedItems();
+const CURATED_ITEMS = Object.entries(RAW_ITEMS).flatMap(([category, items]) =>
+  [...items, ...(GENERATED_ITEMS[category] || [])].map(([value, name, keywords], index) => ({
     id: `${category}-${index}`,
     value,
     name,
@@ -227,10 +284,26 @@ const ITEMS = Object.entries(RAW_ITEMS).flatMap(([category, items]) =>
     category
   }))
 );
+const UNICODE_ITEMS = (window.MEWMOJI_UNICODE || []).map(([value, name, category, subgroup], index) => ({
+  id: `unicode-${index}`,
+  value,
+  name,
+  keywords: `${name} ${subgroup} emoji`,
+  category
+}));
+const seenValues = new Set();
+const ITEMS = [...CURATED_ITEMS, ...UNICODE_ITEMS].filter((item) => {
+  const key = `${item.category}|${item.value}`;
+  if (seenValues.has(key)) return false;
+  seenValues.add(key);
+  return true;
+});
 
+const PAGE_SIZE = 240;
 const state = {
   category: "all",
   query: "",
+  limit: PAGE_SIZE,
   favorites: new Set(readJSON("mewmoji-favorites", [])),
   recent: readJSON("mewmoji-recent", []),
   spotlight: null,
@@ -249,7 +322,7 @@ const spotlight = document.querySelector("#spotlight");
 const spotlightValue = document.querySelector("#spotlightValue");
 
 document.querySelector("#totalCount").textContent = ITEMS.length;
-document.querySelector("#categoryCount").textContent = Object.keys(RAW_ITEMS).length;
+document.querySelector("#categoryCount").textContent = CATEGORIES.length - 3;
 
 function readJSON(key, fallback) {
   try {
@@ -299,19 +372,26 @@ function renderCategories() {
     button.setAttribute("aria-selected", String(state.category === category.id));
     button.addEventListener("click", () => {
       state.category = category.id;
+      state.limit = PAGE_SIZE;
       render();
     });
     categoryBar.append(button);
   });
 }
 
+const showMoreButton = document.querySelector("#showMore");
+
 function renderGrid() {
   const items = visibleItems();
+  const shownItems = items.slice(0, state.limit);
   grid.innerHTML = "";
   emptyState.hidden = items.length > 0;
-  resultCount.textContent = `${items.length} ${items.length === 1 ? "result" : "results"}`;
+  resultCount.textContent = `${items.length.toLocaleString()} ${items.length === 1 ? "result" : "results"}`;
+  const remaining = items.length - shownItems.length;
+  showMoreButton.hidden = remaining <= 0;
+  showMoreButton.textContent = `Show more (${remaining.toLocaleString()} left)`;
 
-  items.forEach((item, index) => {
+  shownItems.forEach((item, index) => {
     const card = document.createElement("article");
     card.className = `emoji-card${item.value.length > 14 ? " long" : ""}`;
     card.style.setProperty("--i", Math.min(index, 24));
@@ -412,6 +492,12 @@ function showToast(message) {
 
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
+  state.limit = PAGE_SIZE;
+  renderGrid();
+});
+
+showMoreButton.addEventListener("click", () => {
+  state.limit += PAGE_SIZE;
   renderGrid();
 });
 
@@ -419,6 +505,7 @@ document.querySelector("#clearSearch").addEventListener("click", () => {
   searchInput.value = "";
   state.query = "";
   state.category = "all";
+  state.limit = PAGE_SIZE;
   render();
   searchInput.focus();
 });
