@@ -1,5 +1,7 @@
 # 🎀 Mewmoji
 
+![Mewmoji preview](preview.svg)
+
 **Live site:** https://taimiyatahsin.github.io/mewmoji/
 
 Mewmoji is a cute aesthetic emoji, kaomoji, symbol and name-decoration library. Search for a mood, tap a card and copy it instantly.
@@ -52,3 +54,5 @@ mewmoji/
 ├── emojis-data.js
 └── README.md
 ```
+
+If this helped you, a star helps other people find it. ⭐
